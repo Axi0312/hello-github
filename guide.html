@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人话版 GitHub 说明书</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#a78bfa; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif; background:radial-gradient(circle at 20% 0%, #1e293b 0%, var(--bg) 55%); color:var(--text); min-height:100vh; padding:40px 20px; display:flex; justify-content:center; }
+  .wrap { width:100%; max-width:820px; }
+  a { color:var(--accent); text-decoration:none; }
+  .back { display:inline-block; margin-bottom:20px; font-size:14px; }
+  h1 { font-size:26px; margin-bottom:8px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:28px; }
+  .card { background:var(--card); border:1px solid rgba(148,163,184,.15); border-radius:16px; padding:22px 24px; margin-bottom:16px; }
+  .card h2 { font-size:16px; color:var(--accent); margin-bottom:12px; }
+  .card p { color:var(--muted); line-height:1.85; font-size:14.5px; }
+  table { width:100%; border-collapse:collapse; margin-top:6px; }
+  th, td { text-align:left; padding:9px 10px; font-size:14px; border-bottom:1px solid rgba(148,163,184,.12); }
+  th { color:var(--accent); font-weight:600; white-space:nowrap; }
+  td { color:var(--muted); line-height:1.6; }
+  td:first-child { color:var(--text); white-space:nowrap; }
+  code { background:rgba(56,189,248,.12); color:var(--accent); padding:2px 7px; border-radius:6px; font-size:13px; }
+  pre { background:#0b1220; border:1px solid rgba(148,163,184,.15); border-radius:12px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+  pre code { background:none; color:#cbd5e1; padding:0; font-size:13px; line-height:1.8; }
+  ol, ul { color:var(--muted); line-height:1.9; font-size:14.5px; padding-left:22px; }
+  .tip { color:var(--accent2); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 回到首页</a>
+  <h1>人话版 GitHub 说明书</h1>
+  <p class="sub">写给不会编程的自己：以后忘了就翻这页。</p>
+
+  <div class="card">
+    <h2>一句话</h2>
+    <p>GitHub 是一个<strong>带自动存档的网盘 + 作品展示柜</strong>。你把文件放上去，它帮你记录每一次修改；需要时，还能直接把文件夹变成一个网站（就像你正在看的这个）。</p>
+  </div>
+
+  <div class="card">
+    <h2>最常听到的 8 个词</h2>
+    <table>
+      <tr><th>词</th><th>大白话</th></tr>
+      <tr><td>仓库 Repo</td><td>一个项目文件夹，里面放文件和历史</td></tr>
+      <tr><td>提交 Commit</td><td>给文件夹存一个档，写一句“这次改了啥”</td></tr>
+      <tr><td>推送 Push</td><td>把本地文件夹传到 GitHub</td></tr>
+      <tr><td>拉取 Pull</td><td>把 GitHub 上的最新版下载回本地</td></tr>
+      <tr><td>分支 Branch</td><td>另开一份草稿试新东西，满意再合回主线</td></tr>
+      <tr><td>合并 Merge</td><td>把草稿并回主线</td></tr>
+      <tr><td>Issue</td><td>项目留言板：提问题、报 bug、提建议</td></tr>
+      <tr><td>Pages</td><td>把仓库变成一个网址的免费功能</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>每天只有三步</h2>
+    <p>改了文件之后，在 <code>D:\GitHub-Learn\hello-github</code> 里运行：</p>
+    <pre><code>git add -A
+git commit -m "这里写你改了啥"
+git push</code></pre>
+    <p>等大约 1 分钟，刷新网站，就更新了。记住这三条就够用，其他的用到再查。</p>
+  </div>
+
+  <div class="card">
+    <h2>这个网站的文件都是什么</h2>
+    <ul>
+      <li><code>index.html</code> —— 首页（你现在看到的主页）</li>
+      <li><code>guide.html</code> —— 这份说明书</li>
+      <li><code>game.html</code> —— 猜数字小游戏</li>
+      <li><code>hello.py</code> —— 第一个 Python 程序</li>
+      <li><code>README.md</code> —— 项目说明，显示在 GitHub 仓库首页</li>
+    </ul>
+    <p class="tip">想改网页文字？用记事本或 VS Code 打开对应 html，找到那句文字改掉，保存，再跑三步命令。</p>
+  </div>
+
+  <div class="card">
+    <h2>GitHub 上不写代码也能做的 4 件事</h2>
+    <ol>
+      <li><strong>找软件</strong>：去项目的 Releases 页面下载成品，别直接下源码。</li>
+      <li><strong>看靠不靠谱</strong>：看最近提交时间、Issues 有没有人回、License 是什么。</li>
+      <li><strong>提建议</strong>：在项目 Issues 里按“环境 + 复现步骤 + 期望/实际结果”写，比“打不开”有用得多。</li>
+      <li><strong>收藏和订阅</strong>：Star 是收藏，Watch 是订阅更新。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>两条安全底线</h2>
+    <ul>
+      <li>别随便运行从 GitHub 下载的陌生 exe/bat，优先看 Release、签名和 Issues 反馈。</li>
+      <li>永远不要把密码、Token、密钥、.env 文件提交到仓库；仓库公开后，删掉也来不及。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
