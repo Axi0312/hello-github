@@ -2,6 +2,8 @@
 
 我的第一个 GitHub 仓库，也是我的 GitHub 学习起点。
 
+🌐 **网站：** https://axi0312.github.io/hello-github/
+
 ## 这是什么
 
 一个用来练习 Git 和 GitHub 的小仓库：

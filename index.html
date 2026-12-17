@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axi0312 的小站</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1e293b 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 48px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 720px; }
+  header { text-align: center; margin-bottom: 36px; }
+  .avatar {
+    width: 84px; height: 84px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 700; color: #0f172a;
+    box-shadow: 0 8px 30px rgba(56,189,248,.25);
+  }
+  h1 { font-size: 28px; letter-spacing: 1px; }
+  .tagline { color: var(--muted); margin-top: 8px; font-size: 15px; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(148,163,184,.15);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .card h2 { font-size: 16px; color: var(--accent); margin-bottom: 12px; letter-spacing: .5px; }
+  .card p { color: var(--muted); line-height: 1.8; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: rgba(56,189,248,.12);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.25);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+  }
+  .log { list-style: none; }
+  .log li {
+    position: relative; padding-left: 22px; padding-bottom: 14px;
+    color: var(--muted); font-size: 14px; line-height: 1.6;
+  }
+  .log li::before {
+    content: ""; position: absolute; left: 4px; top: 7px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+  }
+  .log li:last-child { padding-bottom: 0; }
+  .log .date { color: var(--text); margin-right: 8px; font-weight: 600; }
+  .quote-box {
+    text-align: center; padding: 8px 0;
+  }
+  #quote { font-size: 15px; color: var(--text); min-height: 26px; margin-bottom: 16px; }
+  button {
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0f172a; font-weight: 600; font-size: 14px;
+    border: none; border-radius: 999px; padding: 10px 26px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(56,189,248,.3); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar">A</div>
+    <h1>Axi0312 的小站</h1>
+    <p class="tagline">我的第一个 GitHub Pages 网站 · 用 Markdown 和 HTML 做的</p>
+  </header>
+
+  <div class="card">
+    <h2>这是什么</h2>
+    <p>这是属于我的第一个网站。它托管在 GitHub 上，不需要服务器、不需要花钱。我在这里记录自己学到的每一点新东西。</p>
+  </div>
+
+  <div class="card">
+    <h2>我正在学的</h2>
+    <div class="chips">
+      <span class="chip">Git 版本管理</span>
+      <span class="chip">GitHub</span>
+      <span class="chip">Python</span>
+      <span class="chip">AI 工具</span>
+      <span class="chip">自动化</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>学习记录</h2>
+    <ul class="log">
+      <li><span class="date">2026-12-17</span>装了 Git，建了第一个本地仓库，完成第一次提交</li>
+      <li><span class="date">2026-12-17</span>学会分支和合并，把仓库推上了 GitHub</li>
+      <li><span class="date">2026-12-17</span>开启 GitHub Pages，做出这个网站</li>
+      <li><span class="date">下一天</span>……</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>点一下试试</h2>
+    <div class="quote-box">
+      <p id="quote">这里有一段会变的话，点下面的按钮试试。</p>
+      <button id="btn">换一句</button>
+    </div>
+  </div>
+
+  <footer>
+    由 Axi0312 维护 · <a href="https://github.com/Axi0312/hello-github">查看源码</a>
+  </footer>
+</div>
+
+<script>
+  const quotes = [
+    "每学会一个命令，就多了一把钥匙。",
+    "先跑通，再跑好。",
+    "今天的第一个提交，就是明天的作品集。",
+    "不懂就查，查完就记，记了就会。",
+    "慢慢来，比较快。"
+  ];
+  let i = 0;
+  const el = document.getElementById("quote");
+  document.getElementById("btn").addEventListener("click", function () {
+    i = (i + 1) % quotes.length;
+    el.textContent = quotes[i];
+  });
+</script>
+</body>
+</html>
